@@ -39,10 +39,15 @@ Seluruh panggilan API (baik dari Evaluate ke ERP maupun Webhook dari ERP ke Eval
 
 ### Rumus Pembuatan Signature (`pgsignature`):
 
-$$\text{Signature} = \text{hex}\Big(\text{HMAC-SHA256}\big(\text{SECRET\_KEY}, \text{PayloadToSign}\big)\Big)$$
+```text
+Signature = hex(HMAC-SHA256(SECRET_KEY, PayloadToSign))
+```
 
 Di mana:
-$$\text{PayloadToSign} = \text{UPPERCASE(HTTP\_METHOD)} + \texttt{"\textbackslash n"} + \text{PATH} + \texttt{"\textbackslash n"} + \text{X-Timestamp} + \texttt{"\textbackslash n"} + \text{X-Nonce} + \texttt{"\textbackslash n"} + \text{hex}\big(\text{SHA256}(\text{RawBody})\big)$$
+
+```text
+PayloadToSign = UPPERCASE(HTTP_METHOD) + "\n" + PATH + "\n" + X-Timestamp + "\n" + X-Nonce + "\n" + hex(SHA256(RawBody))
+```
 
 > **Catatan Penting**:
 > Jika HTTP body kosong (seperti pada request `GET`), maka `hex(SHA256(""))` adalah:  
